@@ -1,0 +1,198 @@
+import React, { useEffect, useState } from "react";
+import { apiClient, ApiError } from "../lib/apiClient";
+import { useAuth } from "../auth/AuthProvider";
+import type { MemberDto, InviteResult, DocumentRole } from "../types";
+
+interface InviteDialogProps {
+  documentId: string;
+  currentUserRole: DocumentRole;
+  onLeft?: () => void; 
+}
+
+export default function InviteDialog({
+  documentId,
+  currentUserRole,
+  onLeft,
+}: InviteDialogProps): React.JSX.Element {
+  const { user: currentUser } = useAuth();
+  const [members, setMembers] = useState<MemberDto[] | null>(null);
+  const [emailsInput, setEmailsInput] = useState("");
+  const [inviteRole, setInviteRole] = useState<"EDITOR" | "VIEWER">("EDITOR");
+  const [results, setResults] = useState<InviteResult[] | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const canManage = currentUserRole === "OWNER" || currentUserRole === "EDITOR";
+
+  const loadMembers = () => {
+    apiClient
+      .get<MemberDto[]>(`/api/documents/${documentId}/members`)
+      .then(setMembers);
+  };
+
+  useEffect(() => {
+    loadMembers();
+  }, [documentId]);
+
+  const handleInvite = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const emails = emailsInput
+      .split(/[,\n]/)
+      .map((e) => e.trim())
+      .filter(Boolean);
+    if (emails.length === 0) return;
+
+    setSubmitting(true);
+    setResults(null);
+    try {
+      const res = await apiClient.post<InviteResult[]>(
+        `/api/documents/${documentId}/members`,
+        {
+          emails,
+          role: inviteRole,
+        },
+      );
+      setResults(res);
+      setEmailsInput("");
+      loadMembers();
+    } catch (err) {
+      setResults([
+        {
+          email: "",
+          success: false,
+          message: err instanceof ApiError ? err.message : "Failed",
+        },
+      ]);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleRemove = async (userId: string) => {
+    await apiClient.delete(`/api/documents/${documentId}/members/${userId}`);
+    if (userId === currentUser?.id) {
+      onLeft?.();
+      return;
+    }
+    setMembers((prev) => prev?.filter((m) => m.userId !== userId) ?? null);
+  };
+
+  const handleRoleChange = async (
+    userId: string,
+    role: "EDITOR" | "VIEWER",
+  ) => {
+    const updated = await apiClient.patch<MemberDto>(
+      `/api/documents/${documentId}/members/${userId}`,
+      { role },
+    );
+    setMembers(
+      (prev) =>
+        prev?.map((m) =>
+          m.userId === userId ? { ...m, role: updated.role } : m,
+        ) ?? null,
+    );
+  };
+
+  return (
+    <div>
+      {/* Invite form — only shown to OWNER/EDITOR */}
+      {canManage && (
+        <form onSubmit={handleInvite} className="mb-4">
+          <textarea
+            placeholder="Enter emails, separated by commas or new lines"
+            value={emailsInput}
+            onChange={(e) => setEmailsInput(e.target.value)}
+            rows={2}
+            className="w-full resize-none rounded-md border border-stone-200 px-3 py-2 text-sm outline-none placeholder:text-stone-400 focus:border-stone-400"
+          />
+          <div className="mt-2 flex items-center gap-2">
+            <select
+              value={inviteRole}
+              onChange={(e) =>
+                setInviteRole(e.target.value as "EDITOR" | "VIEWER")
+              }
+              className="rounded-md border border-stone-200 px-2 py-1.5 text-sm"
+            >
+              <option value="EDITOR">Editor</option>
+              <option value="VIEWER">Viewer</option>
+            </select>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="ml-auto rounded-lg bg-stone-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-700 disabled:opacity-60"
+            >
+              {submitting ? "Inviting..." : "Invite"}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {results && (
+        <div className="mb-4 space-y-1">
+          {results.map((r, i) => (
+            <p
+              key={i}
+              className={`text-xs ${r.success ? "text-green-600" : "text-red-600"}`}
+            >
+              {r.email ? `${r.email}: ` : ""}
+              {r.success ? "Invited" : r.message}
+            </p>
+          ))}
+        </div>
+      )}
+
+      <div className={canManage ? "border-t border-stone-100 pt-3" : ""}>
+        <p className="mb-2 text-xs font-medium text-stone-500">
+          People with access
+        </p>
+        {members === null && (
+          <p className="text-sm text-stone-400">Loading...</p>
+        )}
+        {members?.map((m) => {
+          const isSelf = m.userId === currentUser?.id;
+          const isOwnerRow = m.role === "OWNER";
+
+          return (
+            <div
+              key={m.userId}
+              className="flex items-center justify-between gap-2 py-1.5"
+            >
+              <p className="min-w-0 flex-1 truncate text-sm text-stone-800">
+                {m.email}{" "}
+                {isSelf && <span className="text-stone-400">(you)</span>}
+              </p>
+
+              {canManage && !isOwnerRow && !isSelf ? (
+                <select
+                  value={m.role}
+                  onChange={(e) =>
+                    handleRoleChange(
+                      m.userId,
+                      e.target.value as "EDITOR" | "VIEWER",
+                    )
+                  }
+                  className="rounded-md border border-stone-200 px-1.5 py-0.5 text-xs text-stone-600"
+                >
+                  <option value="EDITOR">Editor</option>
+                  <option value="VIEWER">Viewer</option>
+                </select>
+              ) : (
+                <span className="text-xs text-stone-400">
+                  {m.role.toLowerCase()}
+                </span>
+              )}
+
+              {!isOwnerRow && (isSelf || canManage) && (
+                <button
+                  onClick={() => handleRemove(m.userId)}
+                  className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-stone-500 hover:bg-red-50 hover:text-red-600"
+                >
+                  {isSelf ? "Leave" : "Remove"}
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
