@@ -13,6 +13,7 @@ import type { DocumentSummary } from "../types";
 import DocumentListHeader from "../components/DocumentListHeader";
 import Pagination from "../components/Pagination";
 import ConfirmDialog from "../components/ConfirmDialog";
+import createDoc from "../assets/images/createDoc.png";
 
 export default function DashboardPage(): React.JSX.Element {
   const { user } = useAuth();
@@ -134,25 +135,30 @@ export default function DashboardPage(): React.JSX.Element {
 
   return (
     <DashboardLayout onCreateDocument={handleCreate}>
-      <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
+      <h1 className="text-2xl font-semibold tracking-tight text-text sm:text-4xl">
         Hey {firstName}, welcome back!
       </h1>
 
       <button
         onClick={handleCreate}
         disabled={creating}
-        className="mt-6 flex w-full items-center gap-3 rounded-xl bg-indigo-50 px-5 py-5 text-left transition-colors hover:bg-indigo-100 disabled:opacity-60 sm:w-auto sm:min-w-[260px]"
+        className="relative mt-6 flex w-full items-center overflow-hidden gap-3 rounded-xl bg-[#331522] px-5 py-8 text-left transition-colors hover:opacity-90 disabled:opacity-60 sm:w-auto sm:min-w-[260px]"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white">
+        <img
+          src={createDoc}
+          alt="Create document"
+          className="absolute left-0 object-contain shrink-0"
+        />
+        <span className="flex h-9 w-14 shrink-0 items-center justify-center rounded-full bg-white text-black z-10">
           <Plus size={18} />
         </span>
-        <span className="text-sm font-medium text-indigo-900">
-          {creating ? "Creating..." : "Create blank doc"}
+        <span className="text-sm font-medium text-text z-10">
+          {creating ? "Creating..." : "Create blank document"}
         </span>
       </button>
 
       <div className="mt-10 mb-3 flex items-center justify-between gap-4">
-        <h2 className="text-sm font-medium text-stone-500">
+        <h2 className="text-sm font-medium text-stone-400">
           Your recent documents
         </h2>
         <input
@@ -163,7 +169,7 @@ export default function DashboardPage(): React.JSX.Element {
             setSearch(e.target.value);
             setPage(1);
           }}
-          className="w-48 rounded-md border border-stone-200 px-3 py-1.5 text-sm outline-none placeholder:text-stone-400 focus:border-stone-400 sm:w-64"
+          className="w-48 rounded-full border border-line px-4 py-2 text-sm outline-none text-text placeholder:text-stone-400 focus:border-stone-400 sm:w-84"
         />
       </div>
 
@@ -248,9 +254,9 @@ export default function DashboardPage(): React.JSX.Element {
 
       {shareDialogDoc && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4">
-          <div className="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl">
+          <div className="w-full max-w-lg rounded-xl bg-card border border-line p-5 shadow-xl">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-stone-900">
+              <h3 className="text-lg font-semibold text-text">
                 {shareDialogDoc.role === "OWNER" ||
                 shareDialogDoc.role === "EDITOR"
                   ? "Share document"

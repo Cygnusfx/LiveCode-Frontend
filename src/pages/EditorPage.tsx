@@ -119,9 +119,9 @@ export default function EditorPage() {
 
       {shareOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4">
-          <div className="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl">
+          <div className="w-full max-w-lg rounded-xl bg-card p-5 shadow-xl">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-stone-900">
+              <h3 className="text-sm font-semibold text-text">
                 {canInvite ? "Share document" : "Document members"}
               </h3>
               <button

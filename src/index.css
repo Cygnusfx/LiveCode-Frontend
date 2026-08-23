@@ -1,6 +1,28 @@
+@import url("https://googleapis.com");
 @import "tailwindcss";
+
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+
+
+  --color-primary: #151515;
+  --color-isbackground: #111111;
+  --color-islight: #232323;
+  --color-islight-2: #20201F;
+  --color-ishover: #232323;
+  --color-isactive: #343434;
+  --color-secondary: #ff4b4b;
+  --color-hover-secondary: #ff3b3b;
+  --color-tertiary: #ff62d8;
+  --color-line: #414141;
+  --color-card: #232323;
+  --color-card-hover: #313130;
+  --color-text: #FFF6E9;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: #f4f5f7;
 }

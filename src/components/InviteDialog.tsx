@@ -6,7 +6,7 @@ import type { MemberDto, InviteResult, DocumentRole } from "../types";
 interface InviteDialogProps {
   documentId: string;
   currentUserRole: DocumentRole;
-  onLeft?: () => void; 
+  onLeft?: () => void;
 }
 
 export default function InviteDialog({
@@ -101,8 +101,7 @@ export default function InviteDialog({
             placeholder="Enter emails, separated by commas or new lines"
             value={emailsInput}
             onChange={(e) => setEmailsInput(e.target.value)}
-            rows={2}
-            className="w-full resize-none rounded-md border border-stone-200 px-3 py-2 text-sm outline-none placeholder:text-stone-400 focus:border-stone-400"
+            className="w-full resize-none rounded-md border border-line px-3 py-2 text-sm outline-none text-text placeholder:text-stone-400 focus:border-stone-400"
           />
           <div className="mt-2 flex items-center gap-2">
             <select
@@ -110,15 +109,15 @@ export default function InviteDialog({
               onChange={(e) =>
                 setInviteRole(e.target.value as "EDITOR" | "VIEWER")
               }
-              className="rounded-md border border-stone-200 px-2 py-1.5 text-sm"
+              className="rounded-md border border-line bg-card text-stone-300 px-2 py-1.5 text-sm"
             >
-              <option value="EDITOR">Editor</option>
-              <option value="VIEWER">Viewer</option>
+              <option value="EDITOR">Can Edit</option>
+              <option value="VIEWER">Can View</option>
             </select>
             <button
               type="submit"
               disabled={submitting}
-              className="ml-auto rounded-lg bg-stone-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-700 disabled:opacity-60"
+              className="ml-auto rounded-lg bg-stone-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-card-hover disabled:opacity-60"
             >
               {submitting ? "Inviting..." : "Invite"}
             </button>
@@ -140,8 +139,8 @@ export default function InviteDialog({
         </div>
       )}
 
-      <div className={canManage ? "border-t border-stone-100 pt-3" : ""}>
-        <p className="mb-2 text-xs font-medium text-stone-500">
+      <div className={canManage ? "border-t border-line pt-3" : ""}>
+        <p className="mb-2 text-xs font-medium text-stone-400">
           People with access
         </p>
         {members === null && (
@@ -156,39 +155,53 @@ export default function InviteDialog({
               key={m.userId}
               className="flex items-center justify-between gap-2 py-1.5"
             >
-              <p className="min-w-0 flex-1 truncate text-sm text-stone-800">
-                {m.email}{" "}
-                {isSelf && <span className="text-stone-400">(you)</span>}
-              </p>
+              <div className="flex items-center gap-2">
+                <img
+                  src={m.avatarUrl}
+                  alt="Avatar"
+                  className="h-10 w-10 rounded-full object-cover"
+                />
+                <div className="flex flex-col items-start shrink-0 leading-5">
+                  <span className="text-md font-regular text-text">
+                    {m.username || m.email.split("@")[0] || "User"}
+                  </span>
+                  <p className="min-w-0 flex-1 truncate text-[12px] text-stone-400">
+                    {m.email}{" "}
+                    {isSelf && <span className="text-stone-400">(you)</span>}
+                  </p>
+                </div>
+              </div>
 
-              {canManage && !isOwnerRow && !isSelf ? (
-                <select
-                  value={m.role}
-                  onChange={(e) =>
-                    handleRoleChange(
-                      m.userId,
-                      e.target.value as "EDITOR" | "VIEWER",
-                    )
-                  }
-                  className="rounded-md border border-stone-200 px-1.5 py-0.5 text-xs text-stone-600"
-                >
-                  <option value="EDITOR">Editor</option>
-                  <option value="VIEWER">Viewer</option>
-                </select>
-              ) : (
-                <span className="text-xs text-stone-400">
-                  {m.role.toLowerCase()}
-                </span>
-              )}
+              <div className="flex items-center gap-2">
+                {canManage && !isOwnerRow && !isSelf ? (
+                  <select
+                    value={m.role}
+                    onChange={(e) =>
+                      handleRoleChange(
+                        m.userId,
+                        e.target.value as "EDITOR" | "VIEWER",
+                      )
+                    }
+                    className="rounded-md border border-line px-1.5 py-1.5 bg-card  text-xs text-stone-400"
+                  >
+                    <option value="EDITOR">Editor</option>
+                    <option value="VIEWER">Viewer</option>
+                  </select>
+                ) : (
+                  <span className="text-sm text-stone-400">
+                    {m.role.toLowerCase()}
+                  </span>
+                )}
 
-              {!isOwnerRow && (isSelf || canManage) && (
-                <button
-                  onClick={() => handleRemove(m.userId)}
-                  className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-stone-500 hover:bg-red-50 hover:text-red-600"
-                >
-                  {isSelf ? "Leave" : "Remove"}
-                </button>
-              )}
+                {!isOwnerRow && (isSelf || canManage) && (
+                  <button
+                    onClick={() => handleRemove(m.userId)}
+                    className="shrink-0 rounded-md px-2 py-2 text-xs font-medium text-stone-500 bg-islight-2 hover:bg-card-hover hover:text-red-500"
+                  >
+                    {isSelf ? "Leave" : "Remove"}
+                  </button>
+                )}
+              </div>
             </div>
           );
         })}

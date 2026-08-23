@@ -10,9 +10,9 @@ interface DocumentRowProps {
 }
 
 const roleDot: Record<DocumentSummary["role"], string> = {
-  OWNER: "bg-green-600",
-  EDITOR: "bg-indigo-500",
-  VIEWER: "bg-stone-400",
+  OWNER: "text-text",
+  EDITOR: "text-indigo-400",
+  VIEWER: "text-stone-400",
 };
 
 function formatDate(iso: string): string {
@@ -33,27 +33,49 @@ export default function DocumentRow({
   return (
     <button
       onClick={onOpen}
-      className="group grid w-full grid-cols-[1fr] items-center gap-2 rounded-lg border border-transparent px-3 py-3 text-left transition-colors hover:border-stone-200 hover:bg-stone-50 sm:grid-cols-[1fr_180px_90px_72px_32px]"
+      className="group grid w-full grid-cols-[1fr] items-center gap-2  border-b border-line sm:px-3 py-3 text-left transition-colors hover:bg-islight sm:grid-cols-[1fr_180px_90px_72px_32px]"
     >
-      <div className="flex min-w-0 items-center gap-3">
-        <FileText size={17} className="shrink-0 text-stone-400" />
-        <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-stone-900">
-            {doc.title}
-          </p>
-          <p className="mt-0.5 truncate text-xs text-stone-500 sm:hidden">
-            {doc.ownerEmail} · {formatDate(doc.updatedAt)}
-          </p>
+      <div className="flex min-w-0 justify-between items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
+          <FileText size={17} className="shrink-0 text-stone-400" />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-medium text-text">
+              {doc.title}
+            </p>
+            <p className="mt-0.5 truncate text-xs text-stone-500 sm:hidden">
+              {doc.ownerEmail} · {formatDate(doc.updatedAt)}
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 sm:hidden">
+          <div
+            className={`block sm:hidden text-center py-1 w-12 text-white text-[10px] shrink-0 rounded-full ${roleDot[doc.role]}`}
+            aria-hidden="true"
+          >
+            {doc.role.charAt(0).toUpperCase() + doc.role.slice(1).toLowerCase()}
+          </div>
+          <span
+            role="button"
+            tabIndex={0}
+            onClick={(e) => {
+              e.stopPropagation();
+              onMenuClick(e);
+            }}
+            className="block shrink-0 justify-self-end rounded-md p-1.5 text-stone-400 sm:hidden"
+            aria-label="Document options"
+          >
+            <MoreVertical size={16} />
+          </span>
         </div>
       </div>
 
       <span
-        className={`hidden truncate text-xs ${user?.email === doc.ownerEmail ? `text-black font-medium` : `text-stone-500`} sm:block`}
+        className={`hidden truncate text-xs ${user?.email === doc.ownerEmail ? `text-text font-medium` : `text-stone-400`} sm:block`}
       >
         {user?.email === doc.ownerEmail ? `You` : doc?.ownerEmail}
       </span>
       <span
-        className={`text-center py-1 max-w-12 text-white text-[10px] shrink-0 rounded-full ${roleDot[doc.role]}`}
+        className={`hidden sm:block text-center py-1 max-w-12 text-[12px] shrink-0 rounded-full ${roleDot[doc.role]}`}
         aria-hidden="true"
       >
         {doc.role.charAt(0).toUpperCase() + doc.role.slice(1).toLowerCase()}
@@ -69,7 +91,7 @@ export default function DocumentRow({
           e.stopPropagation();
           onMenuClick(e);
         }}
-        className="hidden shrink-0 justify-self-end rounded-md p-1.5 text-stone-400 opacity-0 transition-opacity hover:bg-stone-200 hover:text-stone-700 group-hover:opacity-100 sm:flex"
+        className="hidden shrink-0 justify-self-end rounded-md p-1.5 text-stone-400 opacity-0 transition-opacity hover:bg-card-hover hover:text-text group-hover:opacity-100 sm:flex"
         aria-label="Document options"
       >
         <MoreVertical size={16} />

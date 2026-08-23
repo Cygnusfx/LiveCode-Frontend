@@ -16,7 +16,7 @@ export interface DocumentDetail extends DocumentSummary {
 
 export interface UserInfo {
   name: string;
-  email:string;
+  email: string;
   color: string;
 }
 
@@ -43,6 +43,8 @@ export interface MemberDto {
   userId: string;
   email: string;
   role: DocumentRole;
+  avatarUrl: string;
+  username: string;
 }
 
 export interface InviteResult {

@@ -1,7 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import { FileText, Plus, Users, X } from "lucide-react";
-import { useAuth } from "../../auth/AuthProvider";
 import ProfileMenu from "./ProfileMenu";
 
 interface SidebarProps {
@@ -11,14 +10,13 @@ interface SidebarProps {
 }
 
 const navLinkBase =
-  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors";
+  "flex items-center gap-3 rounded-full px-4 py-3 text-sm font-medium transition-colors";
 
 export default function Sidebar({
   open,
   onClose,
   onCreateDocument,
 }: SidebarProps): React.JSX.Element {
-
   return (
     <>
       {/* Mobile backdrop */}
@@ -31,29 +29,29 @@ export default function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-stone-200 bg-stone-50 transition-transform duration-200 md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-line bg-isbackground transition-transform duration-200 md:static md:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex items-center justify-between px-5 py-5">
-          <span className="text-base font-semibold tracking-tight text-stone-900">
+          <span className="text-base font-semibold tracking-tight text-white">
             LiveCode
           </span>
           <button
             onClick={onClose}
-            className="rounded-md p-1 text-stone-500 hover:bg-stone-200 md:hidden"
+            className="rounded-md p-1 text-text hover:bg-islight md:hidden"
             aria-label="Close menu"
           >
-            <X size={18} />
+            <X size={18} color="white" />
           </button>
         </div>
 
         <div className="px-3">
           <button
             onClick={onCreateDocument}
-            className="flex w-full items-center gap-2 rounded-lg bg-stone-900 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-stone-700"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-3 py-3 text-sm font-medium text-text transition-colors hover:bg-hover-secondary"
           >
-            <Plus size={16} />
+            <Plus size={16} color="white" />
             New document
           </button>
         </div>
@@ -65,8 +63,8 @@ export default function Sidebar({
             className={({ isActive }) =>
               `${navLinkBase} ${
                 isActive
-                  ? "bg-stone-200 text-stone-900"
-                  : "text-stone-600 hover:bg-stone-100"
+                  ? "bg-isactive text-text"
+                  : "text-text hover:bg-ishover"
               }`
             }
           >
@@ -78,8 +76,8 @@ export default function Sidebar({
             className={({ isActive }) =>
               `${navLinkBase} ${
                 isActive
-                  ? "bg-stone-200 text-stone-900"
-                  : "text-stone-600 hover:bg-stone-100"
+                  ? "bg-isactive text-text"
+                  : "text-text hover:bg-ishover"
               }`
             }
           >
@@ -88,7 +86,7 @@ export default function Sidebar({
           </NavLink>
         </nav>
 
-        <div className="border-t border-stone-200 p-3">
+        <div className="border-t border-line px-2 py-2">
           <ProfileMenu />
         </div>
       </aside>
