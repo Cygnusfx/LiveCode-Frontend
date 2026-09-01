@@ -75,7 +75,7 @@ export default function DocumentRow({
         {user?.email === doc.ownerEmail ? `You` : doc?.ownerEmail}
       </span>
       <span
-        className={`hidden sm:block text-center py-1 max-w-12 text-[12px] shrink-0 rounded-full ${roleDot[doc.role]}`}
+        className={`hidden sm:block py-1 max-w-12 text-[12px] shrink-0 ${roleDot[doc.role]}`}
         aria-hidden="true"
       >
         {doc.role.charAt(0).toUpperCase() + doc.role.slice(1).toLowerCase()}

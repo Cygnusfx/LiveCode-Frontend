@@ -23,10 +23,10 @@ export default function DashboardLayout({
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Topbar — hamburger only visible on mobile, bell always top-right */}
-        <header className="flex items-center justify-between border-b border-line px-4 py-3 md:justify-end md:px-8">
+        <header className="flex items-center justify-between border-b border-line px-4 py-3 lg:justify-end md:px-8">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="rounded-md p-1.5 text-stone-600 hover:bg-islight md:hidden"
+            className="rounded-md p-1.5 text-stone-600 hover:bg-islight lg:hidden"
             aria-label="Open menu"
           >
             <Menu size={20} color="#C8C1B7" />

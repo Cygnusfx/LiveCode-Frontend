@@ -15,9 +15,10 @@ export interface DocumentDetail extends DocumentSummary {
 }
 
 export interface UserInfo {
-  name: string;
+  username: string;
   email: string;
   color: string;
+  avatarUrl: string | null;
 }
 
 export interface AppUser {

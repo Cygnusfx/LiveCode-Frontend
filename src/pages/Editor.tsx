@@ -13,11 +13,18 @@ interface UserInfo {
   name: string;
   color: string;
   email: string;
+  avatarUrl?: string;
+}
+
+
+interface AwarenessState {
+  user?: UserInfo;
 }
 
 interface EditorProps {
   roomId: string;
   username: string;
+  avatarUrl: string;
   email: string;
   color: string;
   readOnly?: boolean;
@@ -28,6 +35,7 @@ interface EditorProps {
 export default function Editor({
   roomId,
   username,
+  avatarUrl,
   email,
   color,
   readOnly = false,
@@ -58,8 +66,14 @@ export default function Editor({
         toolbar: readOnly
           ? false
           : [
+              [{ header: [1, 2, 3, false] }],
               ["bold", "italic", "underline", "strike"],
-              [{ list: "ordered" }, { list: "bullet" }],
+              [{ color: [] }, { background: [] }],
+              [{ align: [] }],
+              ["blockquote", "code-block"],
+              [{ list: "ordered" }, { list: "bullet" }, { list: "check" }],
+              [{ indent: "-1" }, { indent: "+1" }],
+              ["link", "image", "video"],
               ["clean"],
             ],
         history: {
@@ -69,12 +83,27 @@ export default function Editor({
       placeholder: readOnly ? "" : "Start typing...",
     });
 
+    const toolbarEl = editorContainerRef.current
+      .previousElementSibling as HTMLElement | null;
+    const editorEl =
+      editorContainerRef.current.querySelector<HTMLElement>(".ql-editor");
+
+    if (toolbarEl?.classList.contains("ql-toolbar")) {
+      toolbarEl.style.flexShrink = "0";
+    }
+    if (editorEl) {
+      editorEl.style.flex = "1";
+      editorEl.style.overflowY = "auto";
+      editorEl.style.minHeight = "0";
+    }
+
     const binding = new QuillBinding(ytext, quill, provider.awareness);
 
     provider.awareness.setLocalStateField("user", {
       name: username,
       email,
       color,
+      avatarUrl,
     } satisfies UserInfo);
 
     const handleStatus = ({ status }: { status: string }): void =>
@@ -82,14 +111,58 @@ export default function Editor({
     provider.on("status", handleStatus);
 
     const handleAwarenessChange = (): void => {
-      const states = Array.from(
-        provider.awareness.getStates().values(),
-      ) as Array<{ user?: UserInfo }>;
-      const users = states
+      const statesMap = provider.awareness.getStates() as Map<
+        number,
+        AwarenessState
+      >;
+      const states = Array.from(statesMap.values());
+
+      const allUsers = states
         .map((s) => s.user)
         .filter((u): u is UserInfo => Boolean(u));
-      onPeersChange?.(users);
+      const seen = new Set<string>();
+      const uniqueUsers = allUsers.filter((u) => {
+        if (seen.has(u.email)) return false;
+        seen.add(u.email);
+        return true;
+      });
+
+      onPeersChange?.(uniqueUsers);
+
+      setTimeout(() => {
+        const cursorsModule = quill.getModule("cursors") as {
+          removeCursor: (id: string) => void;
+        };
+
+        const emailToClientIds = new Map<number, string>();
+        statesMap.forEach((state, clientId) => {
+          if (state.user?.email)
+            emailToClientIds.set(clientId, state.user.email);
+        });
+
+        const seenForCursors = new Set<string>();
+        const ownClientId = provider.awareness.clientID;
+
+        // console.log("own clientId:", ownClientId);
+        // console.log(
+        //   "emailToClientIds:",
+        //   Array.from(emailToClientIds.entries()),
+        // );
+
+        emailToClientIds.forEach((email, clientId) => {
+          if (clientId === ownClientId) {
+            seenForCursors.add(email);
+            return;
+          }
+          if (seenForCursors.has(email)) {
+            cursorsModule.removeCursor(clientId.toString());
+          } else {
+            seenForCursors.add(email);
+          }
+        });
+      }, 0);
     };
+
     provider.awareness.on("change", handleAwarenessChange);
     handleAwarenessChange();
 
@@ -100,7 +173,28 @@ export default function Editor({
       provider.destroy();
       ydoc.destroy();
     };
-  }, [roomId, username, email, color, readOnly, accessToken, onPeersChange]);
+  }, [
+    roomId,
+    username,
+    email,
+    color,
+    readOnly,
+    accessToken,
+    avatarUrl,
+    onPeersChange,
+  ]);
 
-  return <div id="quill-editor-container" ref={editorContainerRef} />;
+  return (
+    <div
+      id="quill-editor-container"
+      ref={editorContainerRef}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        minHeight: 0,
+        overflow: "visible",
+      }}
+    />
+  );
 }

@@ -9,7 +9,7 @@ interface DocumentMenuProps {
   onRename: () => void;
   onShare: () => void;
   onDelete: () => void;
-  onLeave: () => void; // ← new
+  onLeave: () => void;
 }
 
 export default function DocumentMenu({

@@ -66,7 +66,7 @@ export default function SharedPage(): React.JSX.Element {
       </h1>
 
       <div className="mt-8 mb-3 flex items-center justify-between gap-4">
-        <h2 className="text-sm font-medium text-stone-500">
+        <h2 className="text-sm font-medium text-stone-400">
           Documents others shared with you
         </h2>
         <input
@@ -77,7 +77,7 @@ export default function SharedPage(): React.JSX.Element {
             setSearch(e.target.value);
             setPage(1);
           }}
-          className="w-48 rounded-md border border-stone-200 px-3 py-1.5 text-sm outline-none placeholder:text-stone-400 focus:border-stone-400 sm:w-64"
+          className="w-48 rounded-full border border-line px-4 py-2 text-sm outline-none text-text placeholder:text-stone-400 focus:border-stone-400 sm:w-84"
         />
       </div>
 
@@ -120,7 +120,7 @@ export default function SharedPage(): React.JSX.Element {
             setShareDialogDoc(menuState.doc);
             setMenuState(null);
           }}
-          onDelete={() => {}} 
+          onDelete={() => {}}
           onLeave={() => {
             setConfirmLeaveDoc(menuState.doc);
             setMenuState(null);
@@ -140,9 +140,9 @@ export default function SharedPage(): React.JSX.Element {
 
       {shareDialogDoc && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4">
-          <div className="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl">
+          <div className="w-full max-w-lg rounded-xl bg-card border border-line p-5 shadow-xl">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-stone-900">
+              <h3 className="text-sm font-semibold text-text">
                 {shareDialogDoc.role === "EDITOR"
                   ? "Share document"
                   : "Document members"}

@@ -4,11 +4,10 @@
 @theme {
   --font-poppins: "Poppins", sans-serif;
 
-
   --color-primary: #151515;
   --color-isbackground: #111111;
   --color-islight: #232323;
-  --color-islight-2: #20201F;
+  --color-islight-2: #20201f;
   --color-ishover: #232323;
   --color-isactive: #343434;
   --color-secondary: #ff4b4b;
@@ -17,7 +16,7 @@
   --color-line: #414141;
   --color-card: #232323;
   --color-card-hover: #313130;
-  --color-text: #FFF6E9;
+  --color-text: #fff6e9;
 }
 
 body {
@@ -25,4 +24,116 @@ body {
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: #f4f5f7;
+}
+
+.ql-toolbar.ql-snow {
+  background-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px 12px 0 0;
+}
+
+.ql-container.ql-snow {
+  background-color: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+
+.ql-editor {
+  background-color: transparent;
+  color: #f5f5f4; /* near-white text */
+}
+
+.ql-editor.ql-blank::before {
+  color: rgba(245, 245, 244, 0.4); /* dimmer, for placeholder */
+}
+
+.ql-snow .ql-stroke {
+  stroke: #e7e5e4;
+}
+
+.ql-snow .ql-fill,
+.ql-snow .ql-stroke.ql-fill {
+  fill: #e7e5e4;
+}
+
+.ql-snow .ql-picker {
+  color: #e7e5e4;
+}
+
+/* Active/selected toolbar buttons */
+.ql-snow.ql-toolbar button:hover,
+.ql-snow.ql-toolbar button.ql-active {
+  color: #ffffff;
+}
+.ql-snow.ql-toolbar button:hover .ql-stroke,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke {
+  stroke: #ffffff;
+}
+.ql-snow.ql-toolbar button:hover .ql-fill,
+.ql-snow.ql-toolbar button.ql-active .ql-fill {
+  fill: #ffffff;
+}
+
+.ql-snow .ql-picker-options {
+  background-color: #1c1c1c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 4px;
+  z-index: 100; /* force it above the editor container */
+}
+
+.ql-toolbar.ql-snow {
+  position: relative;
+  z-index: 20; /* toolbar's own stacking context needs to outrank the container below it */
+}
+
+.ql-container.ql-snow {
+  position: relative;
+  z-index: 10;
+}
+
+.ql-snow .ql-tooltip {
+  background-color: #1c1c1c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #e7e5e4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  z-index: 200;
+}
+
+.ql-snow .ql-tooltip input[type="text"] {
+  background-color: #262626;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f5f5f4;
+  border-radius: 4px;
+}
+
+.ql-snow .ql-tooltip a.ql-action,
+.ql-snow .ql-tooltip a.ql-remove {
+  color: #e7e5e4;
+}
+
+
+.ql-snow .ql-picker.ql-color .ql-picker-item[data-value=""],
+.ql-snow .ql-picker.ql-background .ql-picker-item[data-value=""] {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background-color: transparent;
+  position: relative;
+}
+
+.ql-snow .ql-picker.ql-color .ql-picker-item[data-value=""]::after,
+.ql-snow .ql-picker.ql-background .ql-picker-item[data-value=""]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: #e7e5e4;
+  transform: rotate(45deg);
 }

@@ -6,8 +6,9 @@ import PresenceStack from "../components/PresenceStack";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { apiClient, ApiError } from "../lib/apiClient.ts";
-import type { DocumentDetail } from "../types/index.ts";
+import type { DocumentDetail, DocumentSummary } from "../types/index.ts";
 import InviteDialog from "../components/InviteDialog.tsx";
+import backgroundFrame from "../assets/images/frame.png";
 
 function randomColor(): string {
   const colors = [
@@ -30,11 +31,14 @@ export default function EditorPage() {
   const [doc, setDoc] = useState<DocumentDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [renameValue, setRenameValue] = useState("");
+  const [isRenaming, setIsRenaming] = useState(false);
   const [peers, setPeers] = useState<
     {
       name: string;
       email: string;
       color: string;
+      avatarUrl?: string;
     }[]
   >([]);
   const [shareOpen, setShareOpen] = useState(false);
@@ -44,6 +48,16 @@ export default function EditorPage() {
       setAccessToken(data.session?.access_token ?? null);
     });
   }, []);
+
+  const submitRename = async (doc: DocumentSummary) => {
+    const title = renameValue.trim();
+    setIsRenaming(false);
+    if (!title || title === doc.title) return;
+    const updated = await apiClient.patch<DocumentSummary>(
+      `/api/documents/${doc.id}`,
+      { title },
+    );
+  };
 
   useEffect(() => {
     if (!roomId) return;
@@ -67,25 +81,67 @@ export default function EditorPage() {
   const canInvite = doc.role === "OWNER" || doc.role === "EDITOR";
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
-      <header className="flex items-center gap-4 border-b border-stone-100 px-4 py-3 sm:px-8">
+    <div className="relative flex h-screen flex-col bg-isbackground overflow-hidden">
+      <img
+        className="absolute h-screen w-full object-cover z-0"
+        src={backgroundFrame}
+        alt=""
+      />
+      <header className="flex shrink-0 items-center gap-4 border-b border-line px-4 py-3 sm:px-8 z-10">
         <button
           onClick={() => navigate("/")}
-          className="rounded-md p-1.5 text-stone-500 hover:bg-stone-100"
+          className="rounded-md p-1.5 text-stone-600 hover:bg-islight"
         >
-          <ArrowLeft size={18} />
+          <ArrowLeft size={18} color="#C8C1B7" />
         </button>
 
-        <span className="rounded-md bg-stone-100 px-3 py-1.5 text-sm font-medium text-stone-700">
-          {doc.title}
-        </span>
+        <div className="">
+          {isRenaming && canInvite ? (
+            <input
+              autoFocus
+              value={renameValue}
+              placeholder={doc.title}
+              onChange={(e) => setRenameValue(e.target.value)}
+              onBlur={() => {
+                submitRename(doc);
+                setIsRenaming(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  submitRename(doc);
+                  setIsRenaming(false);
+                }
+                if (e.key === "Escape") {
+                  setIsRenaming(false);
+                }
+              }}
+              className="rounded-md px-2 py-2 text-text text-sm outline-none bg-islight focus:bg-islight"
+            />
+          ) : (
+            <div
+              onClick={() => {
+                setIsRenaming(true);
+                setRenameValue(doc.title);
+              }}
+              className=" rounded-md px-2 py-2 text-sm font-semibold bg-islight text-text"
+            >
+              {renameValue ? renameValue : doc.title}
+            </div>
+          )}
+        </div>
+
+        {!canInvite && (
+          <span className="text-sm rounded-full bg-islight py-2 px-4 text-stone-400">
+            View only
+          </span>
+        )}
 
         <div className="flex flex-1 items-center justify-end gap-3">
-          <PresenceStack peers={peers} />
+          <PresenceStack peers={peers} user={user} />
           {canInvite && (
             <button
               onClick={() => setShareOpen(true)}
-              className="rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
+              className="rounded-full bg-stone-800 border border-line px-4 py-1.5 text-sm font-medium text-white hover:bg-stone-900"
             >
               {canInvite ? "Share" : "Members"}
             </button>
@@ -94,20 +150,27 @@ export default function EditorPage() {
             {(user?.email ?? "?").slice(0, 1).toUpperCase()}
           </div> */}
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
-            <img
-              src={user?.avatarUrl as string}
-              alt="Profile"
-              className="h-8 w-8 rounded-full object-cover"
-            />
+            {user?.avatarUrl ? (
+              <img
+                src={user.avatarUrl}
+                alt="Profile"
+                className="h-8 w-8 rounded-full object-cover"
+              />
+            ) : (
+              <span className="text-xs font-semibold text-white">
+                {(user?.email ?? "?").slice(0, 1).toUpperCase()}
+              </span>
+            )}
           </div>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 px-4 py-6 sm:px-0">
-        <div className="flex-1">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 min-h-0  px-4 py-6 sm:px-0">
+        <div className="flex flex-1 min-h-0 flex-col ">
           <Editor
             roomId={doc.roomId}
             username={username}
+            avatarUrl={user?.avatarUrl ?? ""}
             email={user?.email ?? ""}
             color={color}
             readOnly={doc.role === "VIEWER"}

@@ -29,7 +29,7 @@ export default function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-line bg-isbackground transition-transform duration-200 md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-line bg-isbackground transition-transform duration-200 lg:static lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -39,7 +39,7 @@ export default function Sidebar({
           </span>
           <button
             onClick={onClose}
-            className="rounded-md p-1 text-text hover:bg-islight md:hidden"
+            className="rounded-md p-1 text-text hover:bg-islight lg:hidden"
             aria-label="Close menu"
           >
             <X size={18} color="white" />

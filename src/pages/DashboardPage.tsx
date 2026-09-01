@@ -196,7 +196,7 @@ export default function DashboardPage(): React.JSX.Element {
                       if (e.key === "Enter") submitRename(doc);
                       if (e.key === "Escape") setRenamingId(null);
                     }}
-                    className="w-full rounded-md border border-stone-300 px-2 py-1 text-sm outline-none focus:border-stone-500"
+                    className="w-full rounded-md px-4 py-2 text-text text-sm outline-none focus:bg-islight-2 border border-line"
                   />
                 </div>
               ) : (
