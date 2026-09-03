@@ -6,6 +6,7 @@ interface RegisterResponse {
   email: string;
   username: string;
   avatarUrl?: string | null;
+  isTaken: boolean;
 }
 
 export const registerUser = async (
@@ -14,6 +15,16 @@ export const registerUser = async (
   username: string,
 ) => {
   try {
+    const res = await apiClient.get<RegisterResponse>(
+      `/api/auth/check-username/${username}`,
+    );
+    if (res.isTaken) {
+      return {
+        success: false,
+        data: null,
+        error: "Username is already taken.",
+      };
+    }
     const { data: supabaseData, error: supabaseError } =
       await supabase.auth.signUp({
         email,
