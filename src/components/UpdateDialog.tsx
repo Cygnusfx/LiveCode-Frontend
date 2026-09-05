@@ -29,7 +29,7 @@ export default function UpdateDialog({
   //   const isValid = regex.test(fieldValue);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center flex-col bg-black/40">
-      <div className="w-full max-w-sm sm:max-w-md h-[45%] rounded-2xl bg-card border border-line shadow-xl overflow-hidden">
+      <div className="w-full max-w-sm sm:max-w-md h-100 rounded-2xl bg-card border border-line shadow-xl overflow-hidden">
         <div className="relative bg-yellow-50 h-[40%] w-full ">
           <img
             src={editCard}

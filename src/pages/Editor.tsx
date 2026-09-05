@@ -16,10 +16,17 @@ interface UserInfo {
   avatarUrl?: string;
 }
 
-
 interface AwarenessState {
   user?: UserInfo;
 }
+
+export type ConnectionState =
+  | "connecting"
+  | "connected"
+  | "disconnected"
+  | "rejected-no-token"
+  | "rejected-unauthorized"
+  | "rejected-not-found";
 
 interface EditorProps {
   roomId: string;
@@ -30,6 +37,7 @@ interface EditorProps {
   readOnly?: boolean;
   accessToken: string;
   onPeersChange?: (peers: UserInfo[]) => void;
+  onConnectionStateChange?: (state: ConnectionState) => void;
 }
 
 export default function Editor({
@@ -41,6 +49,7 @@ export default function Editor({
   readOnly = false,
   accessToken,
   onPeersChange,
+  onConnectionStateChange,
 }: EditorProps): React.JSX.Element {
   const editorContainerRef = useRef<HTMLDivElement | null>(null);
   const [, setConnected] = useState<boolean>(false);
@@ -106,8 +115,14 @@ export default function Editor({
       avatarUrl,
     } satisfies UserInfo);
 
-    const handleStatus = ({ status }: { status: string }): void =>
-      setConnected(status === "connected");
+    const reportState = (state: ConnectionState) => {
+      setConnected(state === "connected");
+      onConnectionStateChange?.(state);
+    };
+
+    const handleStatus = ({ status }: { status: string }): void => {
+      reportState(status === "connected" ? "connected" : "connecting");
+    };
     provider.on("status", handleStatus);
 
     const handleAwarenessChange = (): void => {
@@ -163,6 +178,23 @@ export default function Editor({
       }, 0);
     };
 
+    const handleClose = (event: CloseEvent): void => {
+      switch (event.code) {
+        case 4001:
+          reportState("rejected-no-token");
+          break;
+        case 4003:
+          reportState("rejected-unauthorized");
+          break;
+        case 4004:
+          reportState("rejected-not-found");
+          break;
+        default:
+          reportState("disconnected");
+      }
+    };
+    provider.ws?.addEventListener("close", handleClose);
+
     provider.awareness.on("change", handleAwarenessChange);
     handleAwarenessChange();
 
@@ -170,6 +202,7 @@ export default function Editor({
       binding.destroy();
       provider.awareness.off("change", handleAwarenessChange);
       provider.off("status", handleStatus);
+      provider.ws?.removeEventListener("close", handleClose);
       provider.destroy();
       ydoc.destroy();
     };
@@ -182,6 +215,7 @@ export default function Editor({
     accessToken,
     avatarUrl,
     onPeersChange,
+    onConnectionStateChange,
   ]);
 
   return (

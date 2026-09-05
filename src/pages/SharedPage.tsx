@@ -14,6 +14,10 @@ import type { DocumentSummary } from "../types";
 export default function SharedPage(): React.JSX.Element {
   const navigate = useNavigate();
   const [documents, setDocuments] = useState<DocumentSummary[] | null>(null);
+  const [renameValue, setRenameValue] = useState("");
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [confirmDeleteDoc, setConfirmDeleteDoc] =
+    useState<DocumentSummary | null>(null);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const PAGE_SIZE = 8;
@@ -42,6 +46,24 @@ export default function SharedPage(): React.JSX.Element {
     });
   };
 
+  // const requestDelete = (doc: DocumentSummary) => {
+  //   setMenuState(null);
+  //   setConfirmDeleteDoc(doc);
+  // };
+
+  // const confirmDelete = async () => {
+  //   if (!confirmDeleteDoc) return;
+  //   const doc = confirmDeleteDoc;
+  //   setConfirmDeleteDoc(null);
+  //   await apiClient.delete(`/api/documents/${doc.id}`);
+  //   setDocuments((prev) => prev?.filter((d) => d.id !== doc.id) ?? null);
+  // };
+
+  const requestLeave = (doc: DocumentSummary) => {
+    setMenuState(null);
+    setConfirmLeaveDoc(doc);
+  };
+
   const confirmLeave = async () => {
     if (!confirmLeaveDoc) return;
     const doc = confirmLeaveDoc;
@@ -51,6 +73,28 @@ export default function SharedPage(): React.JSX.Element {
     );
     await apiClient.delete(`/api/documents/${doc.id}/members/${data.user?.id}`);
     setDocuments((prev) => prev?.filter((d) => d.id !== doc.id) ?? null);
+  };
+
+  const startRename = (doc: DocumentSummary) => {
+    setMenuState(null);
+    setRenamingId(doc.id);
+    setRenameValue(doc.title);
+  };
+
+  const submitRename = async (doc: DocumentSummary) => {
+    const title = renameValue.trim();
+    setRenamingId(null);
+    if (!title || title === doc.title) return;
+    const updated = await apiClient.patch<DocumentSummary>(
+      `/api/documents/${doc.id}`,
+      { title },
+    );
+    setDocuments(
+      (prev) =>
+        prev?.map((d) =>
+          d.id === doc.id ? { ...d, title: updated.title } : d,
+        ) ?? null,
+    );
   };
 
   const filtered = (documents ?? []).filter((d) =>
@@ -92,7 +136,7 @@ export default function SharedPage(): React.JSX.Element {
       {documents !== null && documents.length > 0 && (
         <>
           <DocumentListHeader />
-          <div className="divide-y divide-stone-100">
+          {/* <div className="divide-y divide-stone-100">
             {pageItems.map((doc) => (
               <DocumentRow
                 key={doc.id}
@@ -101,6 +145,32 @@ export default function SharedPage(): React.JSX.Element {
                 onMenuClick={(e) => openMenu(doc, e)}
               />
             ))}
+          </div> */}
+          <div className="divide-y divide-stone-100">
+            {pageItems.map((doc) =>
+              renamingId === doc.id ? (
+                <div key={doc.id} className="flex items-center gap-4 px-3 py-3">
+                  <input
+                    autoFocus
+                    value={renameValue}
+                    onChange={(e) => setRenameValue(e.target.value)}
+                    onBlur={() => submitRename(doc)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") submitRename(doc);
+                      if (e.key === "Escape") setRenamingId(null);
+                    }}
+                    className="w-full rounded-md px-4 py-2 text-text text-sm outline-none focus:bg-islight-2 border border-line"
+                  />
+                </div>
+              ) : (
+                <DocumentRow
+                  key={doc.id}
+                  doc={doc}
+                  onOpen={() => navigate(`/editor/${doc.roomId}`)}
+                  onMenuClick={(e) => openMenu(doc, e)}
+                />
+              ),
+            )}
           </div>
           <Pagination
             page={page}
@@ -115,18 +185,25 @@ export default function SharedPage(): React.JSX.Element {
           role={menuState.doc.role}
           position={menuState.position}
           onClose={() => setMenuState(null)}
-          onRename={() => {}}
+          onRename={() => startRename(menuState.doc)}
           onShare={() => {
             setShareDialogDoc(menuState.doc);
             setMenuState(null);
           }}
           onDelete={() => {}}
-          onLeave={() => {
-            setConfirmLeaveDoc(menuState.doc);
-            setMenuState(null);
-          }}
+          onLeave={() => requestLeave(menuState.doc)}
         />
       )}
+
+      {/* {confirmDeleteDoc && (
+        <ConfirmDialog
+          title="Delete document?"
+          message={`"${confirmDeleteDoc.title}" will be permanently deleted. This can't be undone.`}
+          confirmLabel="Delete"
+          onConfirm={confirmDelete}
+          onCancel={() => setConfirmDeleteDoc(null)}
+        />
+      )} */}
 
       {confirmLeaveDoc && (
         <ConfirmDialog

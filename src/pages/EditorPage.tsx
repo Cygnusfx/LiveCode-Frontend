@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
-import Editor from "./Editor.tsx";
+import Editor, { ConnectionState } from "./Editor.tsx";
 import { ArrowLeft } from "lucide-react";
 import PresenceStack from "../components/PresenceStack";
 import { useNavigate, useParams } from "react-router-dom";
@@ -9,6 +9,7 @@ import { apiClient, ApiError } from "../lib/apiClient.ts";
 import type { DocumentDetail, DocumentSummary } from "../types/index.ts";
 import InviteDialog from "../components/InviteDialog.tsx";
 import backgroundFrame from "../assets/images/frame.png";
+import ConnectionBanner from "../components/ConnectionBanner.tsx";
 
 function randomColor(): string {
   const colors = [
@@ -33,6 +34,8 @@ export default function EditorPage() {
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [isRenaming, setIsRenaming] = useState(false);
+  const [connectionState, setConnectionState] =
+    useState<ConnectionState>("connecting");
   const [peers, setPeers] = useState<
     {
       name: string;
@@ -74,6 +77,15 @@ export default function EditorPage() {
       });
   }, [roomId, navigate]);
 
+  useEffect(() => {
+    if (
+      connectionState === "rejected-unauthorized" ||
+      connectionState === "rejected-not-found"
+    ) {
+      navigate("/", { replace: true });
+    }
+  }, [connectionState, navigate]);
+
   if (error) return <div style={{ padding: 40 }}>{error}</div>;
   if (!doc || !accessToken)
     return <div style={{ padding: 40 }}>Loading...</div>;
@@ -88,6 +100,7 @@ export default function EditorPage() {
         alt=""
       />
       <header className="flex shrink-0 items-center gap-4 border-b border-line px-4 py-3 sm:px-8 z-10">
+        <ConnectionBanner state={connectionState} />
         <button
           onClick={() => navigate("/")}
           className="rounded-md p-1.5 text-stone-600 hover:bg-islight"
@@ -176,6 +189,7 @@ export default function EditorPage() {
             readOnly={doc.role === "VIEWER"}
             accessToken={accessToken}
             onPeersChange={setPeers}
+            onConnectionStateChange={setConnectionState}
           />
         </div>
       </main>
