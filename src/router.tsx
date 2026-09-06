@@ -6,16 +6,20 @@ import RegisterPage from "./pages/RegisterPage";
 import EditorPage from "./pages/EditorPage";
 import SettingsPage from "./pages/SettingsPage";
 import SharedPage from "./pages/SharedPage";
+import { PublicOnlyRoute } from "./auth/PublicOnlyRoute";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 
 export const router = createBrowserRouter([
   {
-    path: "/login",
-    element: <LoginPage />,
+    element: <PublicOnlyRoute />,
+    children: [
+      { path: "/login", element: <LoginPage /> },
+      { path: "/register", element: <RegisterPage /> },
+      { path: "/forgot-password", element: <ForgotPasswordPage /> },
+    ],
   },
-  {
-    path: "/register",
-    element: <RegisterPage />,
-  },
+  { path: "/reset-password", element: <ResetPasswordPage /> },
   {
     element: <ProtectedRoute />,
     children: [

@@ -25,7 +25,6 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    console.log("API request failed:", res.status, body.error ?? body.message );
     throw new ApiError(
       res.status,
       body.error ?? body.message ?? `Request failed: ${res.status}`,

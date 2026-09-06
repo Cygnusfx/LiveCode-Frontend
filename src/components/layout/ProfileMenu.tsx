@@ -26,14 +26,20 @@ export default function ProfileMenu(): React.JSX.Element {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-3 rounded-full pl-2 pr-4 py-1 hover:bg-islight"
+        className="cursor-pointer flex w-full items-center gap-3 rounded-2xl pl-2 pr-4 py-2 border border-line/80 hover:bg-islight"
       >
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
-          <img
-            src={user?.avatarUrl as string}
-            alt="Profile"
-            className="h-8 w-8 rounded-full object-cover"
-          />
+          {user?.avatarUrl ? (
+            <img
+              src={user?.avatarUrl as string}
+              alt="Profile"
+              className="h-8 w-8 rounded-full object-cover"
+            />
+          ) : (
+            <span className="text-xs font-semibold border border-white rounded-full h-8 w-8 flex items-center justify-center text-white">
+              {(user?.email ?? "?").slice(0, 1).toUpperCase()}
+            </span>
+          )}
         </div>
         <span className="min-w-0 flex-1 truncate text-left text-sm text-text">
           {username}
@@ -44,7 +50,6 @@ export default function ProfileMenu(): React.JSX.Element {
       {open && (
         <div className="absolute bottom-full left-0 mb-2 w-56 rounded-lg border border-line bg-islight px-1 py-1 shadow-lg">
           <div className="truncate px-2 pb-2 pt-1 text-[13px] text-stone-400">
-            
             {email}
           </div>
           <div className="border-t border-line w-[98%] mx-auto mb-1" />

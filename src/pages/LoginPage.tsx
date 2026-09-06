@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { loginUser } from "../auth/auth";
 import background from "../assets/images/background-3.png";
 import { LoaderCircle } from "lucide-react";
+import logo from "../assets/images/logo.png";
 
 export default function LoginPage(): React.JSX.Element {
   const [email, setEmail] = useState("");
@@ -17,9 +18,9 @@ export default function LoginPage(): React.JSX.Element {
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
     setError(null);
     try {
+      setLoading(true);
       if (!email || !password) {
         setError("Email and password are required.");
         return;
@@ -29,11 +30,11 @@ export default function LoginPage(): React.JSX.Element {
         setError(error || "An unknown error occurred.");
         return;
       }
+      navigate(redirectTo, { replace: true });
     } catch (error) {
       setError("An error occurred during login. Please try again.");
     } finally {
       setLoading(false);
-      navigate(redirectTo, { replace: true });
     }
   };
 
@@ -44,9 +45,10 @@ export default function LoginPage(): React.JSX.Element {
         alt=""
         className="absolute top-0 left-0 w-full h-full object-cover "
       />
-      <div className="w-full h-full flex flex-col items-center justify-between max-w-[35%] p-12 bg-isbackground/50 backdrop-blur-md rounded-4xl shadow-md z-10">
-        <div>
-          <h1 className="text-xl font-bold mb-2">logo</h1>
+      <div className="w-full h-full flex flex-col items-center justify-between md:w-160 px-4 py-12 md:p-12 bg-isbackground/50 backdrop-blur-md rounded-4xl shadow-md z-10">
+        <div className="flex flex-row items-center justify-center gap-3">
+          <img src={logo} alt="Logo" className="w-8 h-8" />
+          <h1 className="text-xl font-bold tracking-wider">PARALLEL</h1>
         </div>
         <div className="flex flex-col items-center justify-center gap-8 w-full">
           <div className="flex flex-col gap-2 text-center">
@@ -55,7 +57,10 @@ export default function LoginPage(): React.JSX.Element {
               Pick up where you left off and keep creating together.
             </p>
           </div>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-[70%]">
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-4 w-full sm:w-100"
+          >
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-1">
                 {/* <label htmlFor="email" className=" text-sm font-regular">
@@ -83,25 +88,28 @@ export default function LoginPage(): React.JSX.Element {
               </div>
             </div>
             <div className="flex justify-end w-full">
-              <button
-                type="button"
+              <Link
+                to="/forgot-password"
                 className="text-stone-400 font-medium items-end flex text-sm cursor-pointer"
               >
                 Forgot Password?
-              </button>
+              </Link>
             </div>
 
-            <button
-              disabled={loading}
-              type="submit"
-              className={`cursor-pointer mt-4 rounded-2xl flex items-center justify-center bg-white ${loading ? `hover:bg-white` : `hover:bg-[#ffddf4]`} border border-line px-4 py-4 text-black text-sm font-semibold`}
-            >
-              {loading ? (
+            {loading ? (
+              <div
+                className={`mt-4 rounded-2xl flex items-center justify-center bg-white ${loading ? `hover:bg-white` : `hover:bg-[#ffddf4]`} border border-line px-4 py-4 text-black text-sm font-semibold`}
+              >
                 <LoaderCircle className="w-5 h-5 animate-spin text-black" />
-              ) : (
-                "Sign In"
-              )}
-            </button>
+              </div>
+            ) : (
+              <button
+                type="submit"
+                className={`cursor-pointer mt-4 rounded-2xl flex items-center justify-center bg-white ${loading ? `hover:bg-white` : `hover:bg-[#ffddf4]`} border border-line px-4 py-4 text-black text-sm font-semibold`}
+              >
+                Sign In
+              </button>
+            )}
             {error && (
               <p className="text-red-400 text-sm text-center">{error}</p>
             )}

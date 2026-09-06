@@ -10,6 +10,7 @@ import type { DocumentDetail, DocumentSummary } from "../types/index.ts";
 import InviteDialog from "../components/InviteDialog.tsx";
 import backgroundFrame from "../assets/images/frame.png";
 import ConnectionBanner from "../components/ConnectionBanner.tsx";
+import Loader from "../components/Loader.tsx";
 
 function randomColor(): string {
   const colors = [
@@ -87,8 +88,7 @@ export default function EditorPage() {
   }, [connectionState, navigate]);
 
   if (error) return <div style={{ padding: 40 }}>{error}</div>;
-  if (!doc || !accessToken)
-    return <div style={{ padding: 40 }}>Loading...</div>;
+  if (!doc || !accessToken) return <Loader />;
 
   const canInvite = doc.role === "OWNER" || doc.role === "EDITOR";
 
@@ -99,7 +99,7 @@ export default function EditorPage() {
         src={backgroundFrame}
         alt=""
       />
-      <header className="flex shrink-0 items-center gap-4 border-b border-line px-4 py-3 sm:px-8 z-10">
+      <header className="flex shrink-0 items-center rounded-full mx-4 gap-2 border mt-4 border-line px-4 py-3 sm:px-4 z-10">
         <ConnectionBanner state={connectionState} />
         <button
           onClick={() => navigate("/")}
@@ -167,10 +167,10 @@ export default function EditorPage() {
               <img
                 src={user.avatarUrl}
                 alt="Profile"
-                className="h-8 w-8 rounded-full object-cover"
+                className="h-8 w-8 rounded-full object-cover border border-line"
               />
             ) : (
-              <span className="text-xs font-semibold text-white">
+              <span className="text-xs font-semibold border border-white rounded-full h-8 w-8 flex items-center justify-center text-white">
                 {(user?.email ?? "?").slice(0, 1).toUpperCase()}
               </span>
             )}

@@ -156,11 +156,18 @@ export default function InviteDialog({
               className="flex items-center justify-between gap-2 py-1.5"
             >
               <div className="flex items-center gap-2">
-                <img
-                  src={m.avatarUrl}
-                  alt="Avatar"
-                  className="h-10 w-10 rounded-full object-cover"
-                />
+                {m.avatarUrl ? (
+                  <img
+                    src={m.avatarUrl}
+                    alt="Avatar"
+                    className="h-10 w-10 rounded-full object-cover"
+                  />
+                ) : (
+                  <span className="text-xs font-semibold border border-white rounded-full h-10 w-10 flex items-center justify-center text-white">
+                    {(m.email ?? "?").slice(0, 1).toUpperCase()}
+                  </span>
+                )}
+                
                 <div className="flex flex-col items-start shrink-0 leading-5">
                   <span className="text-md font-regular text-text">
                     {m.username || m.email.split("@")[0] || "User"}

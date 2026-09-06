@@ -2,6 +2,7 @@ import React from "react";
 import { NavLink } from "react-router-dom";
 import { FileText, Plus, Users, X } from "lucide-react";
 import ProfileMenu from "./ProfileMenu";
+import logo from "../../assets/images/logo.png";
 
 interface SidebarProps {
   open: boolean;
@@ -10,7 +11,7 @@ interface SidebarProps {
 }
 
 const navLinkBase =
-  "flex items-center gap-3 rounded-full px-4 py-3 text-sm font-medium transition-colors";
+  "flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors";
 
 export default function Sidebar({
   open,
@@ -22,7 +23,7 @@ export default function Sidebar({
       {/* Mobile backdrop */}
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-black/30 md:hidden"
+          className="fixed inset-0 z-40 bg-black/50 md:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -34,9 +35,12 @@ export default function Sidebar({
         }`}
       >
         <div className="flex items-center justify-between px-5 py-5">
-          <span className="text-base font-semibold tracking-tight text-white">
-            LiveCode
-          </span>
+          <div className="flex flex-row items-center justify-center gap-3">
+            <img src={logo} alt="Logo" className="w-8 h-8" />
+            <span className="text-base font-bold tracking-wider text-white">
+              PARALLEL
+            </span>
+          </div>
           <button
             onClick={onClose}
             className="rounded-md p-1 text-text hover:bg-islight lg:hidden"
@@ -49,7 +53,7 @@ export default function Sidebar({
         <div className="px-3">
           <button
             onClick={onCreateDocument}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-3 py-3 text-sm font-medium text-text transition-colors hover:bg-hover-secondary"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-secondary px-3 py-3 text-sm font-medium text-text transition-colors hover:bg-hover-secondary"
           >
             <Plus size={16} color="white" />
             New document
@@ -63,8 +67,8 @@ export default function Sidebar({
             className={({ isActive }) =>
               `${navLinkBase} ${
                 isActive
-                  ? "bg-isactive text-text"
-                  : "text-text hover:bg-ishover"
+                  ? "bg-islight-2 border border-line text-text"
+                  : "text-text hover:bg-ishover border border-isbackground"
               }`
             }
           >
@@ -76,8 +80,8 @@ export default function Sidebar({
             className={({ isActive }) =>
               `${navLinkBase} ${
                 isActive
-                  ? "bg-isactive text-text"
-                  : "text-text hover:bg-ishover"
+                  ? "bg-islight-2 border border-line text-text"
+                  : "text-text hover:bg-ishover border border-isbackground"
               }`
             }
           >
@@ -86,7 +90,7 @@ export default function Sidebar({
           </NavLink>
         </nav>
 
-        <div className="border-t border-line px-2 py-2">
+        <div className="px-2 py-2">
           <ProfileMenu />
         </div>
       </aside>

@@ -158,12 +158,6 @@ export default function Editor({
         const seenForCursors = new Set<string>();
         const ownClientId = provider.awareness.clientID;
 
-        // console.log("own clientId:", ownClientId);
-        // console.log(
-        //   "emailToClientIds:",
-        //   Array.from(emailToClientIds.entries()),
-        // );
-
         emailToClientIds.forEach((email, clientId) => {
           if (clientId === ownClientId) {
             seenForCursors.add(email);

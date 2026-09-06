@@ -105,7 +105,7 @@ export default function SharedPage(): React.JSX.Element {
 
   return (
     <DashboardLayout onCreateDocument={() => navigate("/")}>
-      <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
+      <h1 className="text-2xl font-semibold tracking-tight text-text">
         Shared with me
       </h1>
 

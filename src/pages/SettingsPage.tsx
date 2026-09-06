@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowBigLeft, ArrowLeft, Pen, User } from "lucide-react";
+import { ArrowLeft, Pen, User } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider";
 import { supabase } from "../lib/supabaseClient";
 import { apiClient, ApiError } from "../lib/apiClient";
@@ -22,6 +22,7 @@ export default function SettingsPage(): React.JSX.Element {
   const [title, setTitle] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [field, setField] = useState("");
   const [confirmMessage, setConfirmMessage] = useState<string | null>(null);
@@ -97,12 +98,13 @@ export default function SettingsPage(): React.JSX.Element {
     } finally {
       setSaving(false);
       setIsOpen(false);
-      
     }
   };
 
   const handleDeleteAccount = async () => {
+    setLoading(true);
     await apiClient.delete("/api/me");
+    setLoading(false);
     await signOut();
     navigate("/login", { replace: true });
   };
@@ -254,7 +256,9 @@ export default function SettingsPage(): React.JSX.Element {
             {saving ? "Saving..." : "Save changes"}
           </button> */}
           </div>
-          {message && <p className="text-sm px-6 text-stone-400">*{message}*</p>}
+          {message && (
+            <p className="text-sm px-6 text-stone-400">*{message}*</p>
+          )}
 
           <div className="flex flex-col gap-5">
             <p className="px-6 text-white font-medium">Security</p>
@@ -332,8 +336,9 @@ export default function SettingsPage(): React.JSX.Element {
           {confirmDelete && (
             <ConfirmDialog
               title="Delete your account?"
-              message="This permanently deletes your account and removes your access to every document. Documents you own will need to be transferred or deleted separately."
+              message="This permanently deletes your account and removes your access to every document. *This action cannot be undone.*"
               confirmLabel="Delete account"
+              loading={loading}
               onConfirm={handleDeleteAccount}
               onCancel={() => setConfirmDelete(false)}
             />
