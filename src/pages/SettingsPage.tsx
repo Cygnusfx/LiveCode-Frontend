@@ -15,8 +15,8 @@ export default function SettingsPage(): React.JSX.Element {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [username, setUsername] = useState(user?.username ?? "");
-  const [email, setEmail] = useState(user?.email ?? "");
-  const [password, setPassword] = useState("");
+  // const [email] = useState(user?.email ?? "");
+  // const [password, setPassword] = useState("");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [title, setTitle] = useState<string | null>(null);
@@ -25,7 +25,7 @@ export default function SettingsPage(): React.JSX.Element {
   const [loading, setLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [field, setField] = useState("");
-  const [confirmMessage, setConfirmMessage] = useState<string | null>(null);
+  // const [confirmMessage, setConfirmMessage] = useState<string | null>(null);
   const [inputValue, setInputValue] = useState("");
 
   const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -92,7 +92,7 @@ export default function SettingsPage(): React.JSX.Element {
         }
       }
 
-      setPassword("");
+      // setPassword("");
     } catch (err) {
       setMessage(err instanceof Error ? err.message : "Failed to save changes");
     } finally {
@@ -114,11 +114,11 @@ export default function SettingsPage(): React.JSX.Element {
       {isOpen && (
         <UpdateDialog
           title={title}
-          message={message}
+          // message={message}
           inputValue={inputValue}
           saving={saving}
           field={field}
-          confirmMessage={confirmMessage}
+          // confirmMessage={confirmMessage}
           onSave={handleSave}
           onCancel={() => setIsOpen(false)}
         />
@@ -202,7 +202,7 @@ export default function SettingsPage(): React.JSX.Element {
               </div>
             </div>
 
-            <div className="w-full h-[1px] bg-line" />
+            <div className="w-full h-px bg-line" />
 
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
               <div className="flex flex-col">
@@ -212,7 +212,7 @@ export default function SettingsPage(): React.JSX.Element {
                 </p>
               </div>
 
-              <h2 className="text-white text-sm">{email}</h2>
+              <h2 className="text-white text-sm">{user?.email ?? ""}</h2>
 
               {/* <input
               value={username}

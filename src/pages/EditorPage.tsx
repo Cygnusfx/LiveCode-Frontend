@@ -57,10 +57,9 @@ export default function EditorPage() {
     const title = renameValue.trim();
     setIsRenaming(false);
     if (!title || title === doc.title) return;
-    const updated = await apiClient.patch<DocumentSummary>(
-      `/api/documents/${doc.id}`,
-      { title },
-    );
+    await apiClient.patch<DocumentSummary>(`/api/documents/${doc.id}`, {
+      title,
+    });
   };
 
   useEffect(() => {

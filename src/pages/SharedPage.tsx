@@ -16,8 +16,6 @@ export default function SharedPage(): React.JSX.Element {
   const [documents, setDocuments] = useState<DocumentSummary[] | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [renamingId, setRenamingId] = useState<string | null>(null);
-  const [confirmDeleteDoc, setConfirmDeleteDoc] =
-    useState<DocumentSummary | null>(null);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const PAGE_SIZE = 8;

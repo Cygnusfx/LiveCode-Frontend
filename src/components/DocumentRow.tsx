@@ -29,7 +29,7 @@ export default function DocumentRow({
 }: DocumentRowProps): React.JSX.Element {
   const { user } = useAuth();
 
-  let role = doc.role;
+  // let role = doc.role;
   return (
     <button
       onClick={onOpen}

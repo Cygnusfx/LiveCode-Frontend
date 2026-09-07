@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { MoreVertical, Settings, LogOut, ChevronsUpDown } from "lucide-react";
+import { Settings, LogOut, ChevronsUpDown } from "lucide-react";
 import { useAuth } from "../../auth/AuthProvider";
 import { useNavigate } from "react-router-dom";
 
@@ -11,7 +11,7 @@ export default function ProfileMenu(): React.JSX.Element {
 
   const email = user?.email ?? "";
   const username = user?.username || email.split("@")[0] || "User";
-  const initials = username.slice(0, 1).toUpperCase();
+  // const initials = username.slice(0, 1).toUpperCase();
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {

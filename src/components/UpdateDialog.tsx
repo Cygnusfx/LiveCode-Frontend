@@ -4,22 +4,22 @@ import { LoaderCircle } from "lucide-react";
 
 interface UpdateDialogProps {
   title: string | null;
-  message: string | null;
+  // message: string | null;
   inputValue: string;
   saving?: boolean;
   field: string;
-  confirmMessage: string | null;
+  // confirmMessage: string | null;
   onSave: (value: string) => void;
   onCancel: () => void;
 }
 
 export default function UpdateDialog({
   title,
-  message,
+  // message,
   inputValue,
   saving,
   field,
-  confirmMessage,
+  // confirmMessage,
   onSave,
   onCancel,
 }: UpdateDialogProps): React.JSX.Element {
