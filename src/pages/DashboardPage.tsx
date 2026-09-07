@@ -147,7 +147,7 @@ export default function DashboardPage(): React.JSX.Element {
         <img
           src={createDoc}
           alt="Create document"
-          className="absolute left-0 object-contain shrink-0"
+          className="absolute left-0 object-contain shrink-0 pointer-events-none"
         />
         <span className="flex h-9 w-14 shrink-0 items-center justify-center rounded-full bg-white text-black z-10">
           <Plus size={18} />

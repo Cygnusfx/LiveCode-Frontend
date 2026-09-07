@@ -138,6 +138,7 @@ body {
   height: 1px;
   background: #e7e5e4;
   transform: rotate(45deg);
+  pointer-events: none;
 }
 
 /* loader */

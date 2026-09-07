@@ -51,3 +51,25 @@ export const apiClient = {
     }),
   delete: <T>(path: string) => request<T>(path, { method: "DELETE" }),
 };
+
+
+// add to apiClient.ts, alongside your existing methods
+export async function downloadFile(path: string, filename: string): Promise<void> {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  const res = await fetch(`${API_BASE_URL}${path}`, {
+    headers: session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {},
+  });
+
+  if (!res.ok) throw new ApiError(res.status, 'Export failed');
+
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}

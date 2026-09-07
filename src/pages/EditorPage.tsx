@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import PresenceStack from "../components/PresenceStack";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
-import { apiClient, ApiError } from "../lib/apiClient.ts";
+import { apiClient, ApiError, downloadFile } from "../lib/apiClient.ts";
 import type { DocumentDetail, DocumentSummary } from "../types/index.ts";
 import InviteDialog from "../components/InviteDialog.tsx";
 import backgroundFrame from "../assets/images/frame.png";
@@ -95,9 +95,9 @@ export default function EditorPage() {
   return (
     <div className="relative flex h-screen flex-col bg-isbackground overflow-hidden">
       <img
-        className="absolute h-screen w-full object-cover z-0"
+        className="absolute h-screen w-full object-cover z-0 pointer-events-none"
         src={backgroundFrame}
-        alt=""
+        alt="background frame"
       />
       <header className="flex shrink-0 items-center rounded-full mx-4 gap-2 border mt-4 border-line px-4 py-3 sm:px-4 z-10">
         <ConnectionBanner state={connectionState} />
@@ -162,6 +162,18 @@ export default function EditorPage() {
           {/* <div className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-900 text-xs font-semibold text-white">
             {(user?.email ?? "?").slice(0, 1).toUpperCase()}
           </div> */}
+
+          <button
+            onClick={() =>
+              downloadFile(
+                `/api/documents/${doc.id}/export`,
+                `${doc.title}.docx`,
+              )
+            }
+            className="rounded-full bg-[#278cff] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#2276d6]"
+          >
+            Export
+          </button>
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
             {user?.avatarUrl ? (
               <img

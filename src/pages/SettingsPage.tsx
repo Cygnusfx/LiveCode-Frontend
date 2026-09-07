@@ -143,7 +143,7 @@ export default function SettingsPage(): React.JSX.Element {
             <img
               src={profileCard}
               alt="Profile"
-              className="absolute h-full w-full object-cover"
+              className="absolute h-full w-full object-cover pointer-events-none"
             />
             <div
               onClick={() => fileInputRef.current?.click()}
@@ -153,7 +153,7 @@ export default function SettingsPage(): React.JSX.Element {
                 <img
                   src={avatarUrl ?? (user?.avatarUrl as string)}
                   alt="Profile"
-                  className="h-24 w-24 rounded-full object-cover"
+                  className="h-24 w-24 rounded-full object-cover pointer-events-none"
                 />
               ) : (
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-stone-100 text-stone-400">

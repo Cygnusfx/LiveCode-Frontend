@@ -13,16 +13,12 @@ export default function ResetPasswordPage(): React.JSX.Element {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // Supabase automatically parses the recovery token from the URL and
-    // fires this event once a temporary "recovery" session is ready.
     const { data: subscription } = supabase.auth.onAuthStateChange((event) => {
       if (event === "PASSWORD_RECOVERY") {
         setReady(true);
       }
     });
 
-    // If the session was already established before this listener
-    // attached (can happen depending on timing), check directly too.
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) setReady(true);
     });
@@ -68,7 +64,7 @@ export default function ResetPasswordPage(): React.JSX.Element {
       } else {
         setError("Something went wrong.");
       }
-    }finally{
+    } finally {
       setLoading(false);
     }
   };
@@ -78,8 +74,8 @@ export default function ResetPasswordPage(): React.JSX.Element {
       <div className="relative flex h-screen w-full items-center justify-center bg-primary text-white">
         <img
           src={background}
-          alt=""
-          className="absolute top-0 left-0 w-full h-full object-cover "
+          alt="background frame"
+          className="absolute top-0 left-0 w-full h-full object-cover pointer-events-none "
         />
         <div className="mx-auto max-w-sm px-6 py-20 text-center text-white  z-10">
           <p className="text-sm font-medium animate-pulse text-stone-200">
@@ -94,8 +90,8 @@ export default function ResetPasswordPage(): React.JSX.Element {
     <div className="relative flex h-screen w-full items-center justify-center bg-primary text-white">
       <img
         src={background}
-        alt=""
-        className="absolute top-0 left-0 w-full h-full object-cover "
+        alt="background frame"
+        className="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"
       />
       <div className="mx-2 sm:mx-auto w-100 px-4 sm:px-12 py-20 text-white bg-isbackground/50 backdrop-blur-md rounded-4xl z-10">
         <h1 className="text-xl font-semibold">Set a new password</h1>

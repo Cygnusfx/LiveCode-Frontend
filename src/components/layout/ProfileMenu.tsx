@@ -33,7 +33,7 @@ export default function ProfileMenu(): React.JSX.Element {
             <img
               src={user?.avatarUrl as string}
               alt="Profile"
-              className="h-8 w-8 rounded-full object-cover"
+              className="h-8 w-8 rounded-full object-cover pointer-events-none"
             />
           ) : (
             <span className="text-xs font-semibold border border-white rounded-full h-8 w-8 flex items-center justify-center text-white">

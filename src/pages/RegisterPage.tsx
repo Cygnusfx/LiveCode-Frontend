@@ -11,6 +11,7 @@ export default function RegisterPage(): React.JSX.Element {
   const [username, setUsername] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -20,6 +21,7 @@ export default function RegisterPage(): React.JSX.Element {
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
+    setMessage(null);
     try {
       setLoading(true);
       if (!email || !password || !username) {
@@ -31,6 +33,7 @@ export default function RegisterPage(): React.JSX.Element {
         setError(error || "An unknown error occurred.");
         return;
       }
+      setMessage("Check your email for a verification link.");
       navigate(redirectTo, { replace: true });
     } catch (error) {
       setError("An error occurred during registration. Please try again.");
@@ -43,8 +46,8 @@ export default function RegisterPage(): React.JSX.Element {
     <div className="relative flex flex-col items-end justify-center h-screen bg-background text-white p-4">
       <img
         src={background}
-        alt=""
-        className="absolute top-0 left-0 w-full h-full object-cover "
+        alt="background frame"
+        className="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"
       />
       <div className="w-full h-full flex flex-col items-center justify-between md:w-160 px-4 py-12 md:p-12 bg-isbackground/50 backdrop-blur-md rounded-4xl shadow-md z-10">
         <div className="flex flex-row items-center justify-center gap-3">
@@ -116,6 +119,9 @@ export default function RegisterPage(): React.JSX.Element {
             )}
             {error && (
               <p className="text-red-400 text-sm text-center">{error}</p>
+            )}
+            {message && (
+              <p className="text-green-400 text-sm text-center">{message}</p>
             )}
           </form>
         </div>

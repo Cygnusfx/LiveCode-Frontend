@@ -33,8 +33,8 @@ export default function ForgotPasswordPage(): React.JSX.Element {
       <div className="relative flex h-screen w-full items-center justify-center bg-primary text-white">
         <img
           src={background}
-          alt=""
-          className="absolute top-0 left-0 w-full h-full object-cover "
+          alt="background frame"
+          className="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"
         />
         <div className="mx-auto max-w-sm px-6 py-20 text-center text-white bg-isbackground/50 backdrop-blur-md rounded-4xl z-10">
           <h1 className="text-xl font-semibold">Check your email</h1>
@@ -54,8 +54,8 @@ export default function ForgotPasswordPage(): React.JSX.Element {
     <div className="relative flex h-screen w-full items-center justify-center bg-primary text-white">
       <img
         src={background}
-        alt=""
-        className="absolute top-0 left-0 w-full h-full object-cover "
+        alt="background frame"
+        className="absolute top-0 left-0 w-full h-full object-cover pointer-events-none"
       />
       <div className="mx-2 sm:mx-auto w-100 px-4 sm:px-12 py-20 text-white bg-isbackground/50 backdrop-blur-md rounded-4xl z-10">
         <h1 className="text-xl font-semibold">Reset your password</h1>
