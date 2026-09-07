@@ -1,5 +1,5 @@
 import React from "react";
-import editCard from "../assets/images/editcard.png";
+import editCard from "../assets/images/EditCard.png";
 import { LoaderCircle } from "lucide-react";
 
 interface UpdateDialogProps {
