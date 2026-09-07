@@ -7,7 +7,7 @@ import { apiClient, ApiError } from "../lib/apiClient";
 import { uploadAvatar } from "../lib/avatarUpload";
 import ConfirmDialog from "../components/ConfirmDialog";
 import UpdateDialog from "../components/UpdateDialog";
-import profileCard from "../assets/images/profilecard.png";
+import profileCard from "../assets/images/profileCard.png";
 
 export default function SettingsPage(): React.JSX.Element {
   const { user, signOut } = useAuth();
