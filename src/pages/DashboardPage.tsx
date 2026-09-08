@@ -142,7 +142,7 @@ export default function DashboardPage(): React.JSX.Element {
       <button
         onClick={handleCreate}
         disabled={creating}
-        className="relative mt-6 flex w-full items-center overflow-hidden gap-3 rounded-xl bg-[#331522] px-5 py-8 text-left transition-colors hover:opacity-90 disabled:opacity-60 sm:w-auto sm:min-w-[260px]"
+        className="relative mt-6 flex w-full items-center overflow-hidden gap-3 rounded-xl bg-[#331522] px-5 py-8 text-left transition-colors hover:opacity-90 disabled:opacity-60 sm:w-auto sm:min-w-65"
       >
         <img
           src={createDoc}

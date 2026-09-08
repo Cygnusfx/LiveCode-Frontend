@@ -28,12 +28,13 @@ export default function DocumentRow({
   onMenuClick,
 }: DocumentRowProps): React.JSX.Element {
   const { user } = useAuth();
+  const isMobile = window.innerWidth < 370;
 
   // let role = doc.role;
   return (
     <button
       onClick={onOpen}
-      className="group grid w-full grid-cols-[1fr] items-center gap-2  border-b border-line sm:px-3 py-3 text-left transition-colors hover:bg-islight sm:grid-cols-[1fr_180px_90px_72px_32px]"
+      className="group grid w-full grid-cols-[1fr] items-center gap-2  border-b border-line sm:px-3 py-3 text-left transition-colors hover:bg-islight sm:grid-cols-[1fr_280px_90px_72px_32px]"
     >
       <div className="flex min-w-0 justify-between items-center gap-3">
         <div className="flex shrink-0 items-center gap-3">
@@ -42,9 +43,14 @@ export default function DocumentRow({
             <p className="truncate text-sm font-medium text-text">
               {doc.title}
             </p>
-            <p className="mt-0.5 truncate text-xs text-stone-500 sm:hidden">
-              {doc.ownerEmail} · {formatDate(doc.updatedAt)}
-            </p>
+            <div className="mt-0.5 truncate flex flex-row gap-1 text-xs text-stone-500 sm:hidden">
+              <p>
+                {isMobile
+                  ? `${doc.ownerEmail.slice(0, 15)}...`
+                  : doc.ownerEmail}
+              </p>{" "}
+              · <p>{formatDate(doc.updatedAt)}</p>
+            </div>
           </div>
         </div>
         <div className="flex items-center gap-2 sm:hidden">

@@ -14,7 +14,7 @@ export default function LoginPage(): React.JSX.Element {
   const location = useLocation();
 
   const redirectTo =
-    (location.state as { from?: Location })?.from?.pathname ?? "/";
+    (location.state as { from?: Location })?.from?.pathname ?? "/workspace";
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();

@@ -44,11 +44,15 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-top: none;
   border-radius: 0 0 12px 12px;
+  
 }
 
 .ql-editor {
-  background-color: transparent;
+  /* background-color: rgba(0,0,0, 0.04); */
   color: #f5f5f4; /* near-white text */
+  border-radius: 0 0 12px 12px;
+  scrollbar-color: rgba(255, 255, 255, 0.2) rgba(0, 0, 0, 0.1);
+  scrollbar-width: thin;
 }
 
 .ql-editor.ql-blank::before {
@@ -283,5 +287,152 @@ body {
   }
   100% {
     filter: hue-rotate(0deg);
+  }
+}
+
+
+
+
+
+
+
+.editor-window {
+  background: rgba(15, 15, 15, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  backdrop-filter: blur(16px);
+}
+
+/* avatars */
+
+.avatar {
+  display: flex;
+  height: 30px;
+  width: 30px;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 999px;
+
+  border: 2px solid #111;
+
+  background: #444;
+
+  font-size: 10px;
+  color: white;
+}
+
+
+/* =========================
+   BACKGROUND WAVES
+========================= */
+
+.wave {
+  position: absolute;
+
+  width: 120%;
+  height: 55%;
+
+  left: -10%;
+
+  border-radius: 50%;
+
+  filter: blur(25px);
+
+  opacity: 0.8;
+
+  pointer-events: none;
+}
+
+
+/* big pink wave */
+
+.wave-one {
+  top: 8%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(236, 72, 153, 0.9) 43%,
+      rgba(236, 72, 153, 0.45) 48%,
+      transparent 58%
+    );
+
+  transform: rotate(8deg);
+
+  animation: waveMoveOne 12s ease-in-out infinite alternate;
+}
+
+
+/* red wave */
+
+.wave-two {
+  top: 38%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(239, 68, 68, 0.7) 44%,
+      rgba(236, 72, 153, 0.5) 48%,
+      transparent 60%
+    );
+
+  transform: rotate(-8deg);
+
+  animation: waveMoveTwo 15s ease-in-out infinite alternate;
+}
+
+
+/* subtle third wave */
+
+.wave-three {
+  top: 45%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 40%,
+      rgba(249, 115, 22, 0.4) 47%,
+      transparent 58%
+    );
+
+  animation: waveMoveThree 18s ease-in-out infinite alternate;
+}
+
+
+@keyframes waveMoveOne {
+  0% {
+    transform: translateX(-8%) rotate(8deg);
+  }
+
+  100% {
+    transform: translateX(8%) rotate(3deg);
+  }
+}
+
+
+@keyframes waveMoveTwo {
+  0% {
+    transform: translateX(8%) rotate(-8deg);
+  }
+
+  100% {
+    transform: translateX(-8%) rotate(-3deg);
+  }
+}
+
+
+@keyframes waveMoveThree {
+  0% {
+    transform: translateX(-5%) scale(1);
+  }
+
+  100% {
+    transform: translateX(5%) scale(1.1);
   }
 }

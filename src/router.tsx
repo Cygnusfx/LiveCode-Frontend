@@ -9,6 +9,7 @@ import SharedPage from "./pages/SharedPage";
 import { PublicOnlyRoute } from "./auth/PublicOnlyRoute";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
+import LandingPageGate from "./pages/LandingPageGate";
 
 export const router = createBrowserRouter([
   {
@@ -20,10 +21,11 @@ export const router = createBrowserRouter([
     ],
   },
   { path: "/reset-password", element: <ResetPasswordPage /> },
+  { path: "/", element: <LandingPageGate /> },
   {
     element: <ProtectedRoute />,
     children: [
-      { path: "/", element: <DashboardPage /> },
+      { path: "/workspace", element: <DashboardPage /> },
       { path: "/editor/:roomId", element: <EditorPage /> },
       { path: "/settings", element: <SettingsPage /> },
       { path: "/shared", element: <SharedPage /> },

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { apiClient, ApiError } from "../lib/apiClient";
 import { useAuth } from "../auth/AuthProvider";
 import type { MemberDto, InviteResult, DocumentRole } from "../types";
+import { EllipsisVertical } from "lucide-react";
 
 interface InviteDialogProps {
   documentId: string;
@@ -20,6 +21,7 @@ export default function InviteDialog({
   const [inviteRole, setInviteRole] = useState<"EDITOR" | "VIEWER">("EDITOR");
   const [results, setResults] = useState<InviteResult[] | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   const canManage = currentUserRole === "OWNER" || currentUserRole === "EDITOR";
 
@@ -139,79 +141,137 @@ export default function InviteDialog({
         </div>
       )}
 
-      <div className={canManage ? "border-t border-line pt-3" : ""}>
+      <div className={canManage ? "border-t border-line pt-3 " : ""}>
         <p className="mb-2 text-xs font-medium text-stone-400">
           People with access
         </p>
         {members === null && (
           <p className="text-sm text-stone-400">Loading...</p>
         )}
-        {members?.map((m) => {
-          const isSelf = m.userId === currentUser?.id;
-          const isOwnerRow = m.role === "OWNER";
+        <div className="flex flex-col gap-1 max-h-44 overflow-y-auto scrollbar-thin scrollbar-thumb-stone-600 scrollbar-track-transparent">
+          {members?.map((m) => {
+            const isSelf = m.userId === currentUser?.id;
+            const isOwnerRow = m.role === "OWNER";
 
-          return (
-            <div
-              key={m.userId}
-              className="flex items-center justify-between gap-2 py-1.5"
-            >
-              <div className="flex items-center gap-2">
-                {m.avatarUrl ? (
-                  <img
-                    src={m.avatarUrl}
-                    alt="Avatar"
-                    className="h-10 w-10 rounded-full object-cover"
-                  />
-                ) : (
-                  <span className="text-xs font-semibold border border-white rounded-full h-10 w-10 flex items-center justify-center text-white">
-                    {(m.email ?? "?").slice(0, 1).toUpperCase()}
-                  </span>
-                )}
-                
-                <div className="flex flex-col items-start shrink-0 leading-5">
-                  <span className="text-md font-regular text-text">
-                    {m.username || m.email.split("@")[0] || "User"}
-                  </span>
-                  <p className="min-w-0 flex-1 truncate text-[12px] text-stone-400">
-                    {m.email}{" "}
-                    {isSelf && <span className="text-stone-400">(you)</span>}
-                  </p>
+            return (
+              <div
+                key={m.userId}
+                className="flex items-center justify-between gap-2 py-1.5 pr-2"
+              >
+                <div className="flex items-center gap-2">
+                  {m.avatarUrl ? (
+                    <img
+                      src={m.avatarUrl}
+                      alt="Avatar"
+                      className="h-7 w-7 md:h-10 md:w-10 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-xs font-semibold border border-white rounded-full h-7 w-7 md:h-10 md:w-10 flex items-center justify-center text-white">
+                      {(m.email ?? "?").slice(0, 1).toUpperCase()}
+                    </span>
+                  )}
+
+                  <div className="flex flex-col items-start shrink-0 leading-5">
+                    <span className="text-xs md:text-md font-regular md:font-medium text-text">
+                      {m.username || m.email.split("@")[0] || "User"}
+                    </span>
+                    <p className="min-w-0 flex-1 truncate text-xs md:text-[12px] text-stone-400">
+                      {m.email}{" "}
+                      {isSelf && <span className="text-stone-400">(you)</span>}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex items-center gap-2">
-                {canManage && !isOwnerRow && !isSelf ? (
-                  <select
-                    value={m.role}
-                    onChange={(e) =>
-                      handleRoleChange(
-                        m.userId,
-                        e.target.value as "EDITOR" | "VIEWER",
-                      )
-                    }
-                    className="rounded-md border border-line px-1.5 py-1.5 bg-card  text-xs text-stone-400"
-                  >
-                    <option value="EDITOR">Editor</option>
-                    <option value="VIEWER">Viewer</option>
-                  </select>
-                ) : (
-                  <span className="text-sm text-stone-400">
-                    {m.role.toLowerCase()}
-                  </span>
-                )}
+                <div
+                  className={`${canManage && !isOwnerRow && !isSelf ? `hidden md:flex` : `flex`} items-center gap-2`}
+                >
+                  {canManage && !isOwnerRow && !isSelf ? (
+                    <select
+                      value={m.role}
+                      onChange={(e) =>
+                        handleRoleChange(
+                          m.userId,
+                          e.target.value as "EDITOR" | "VIEWER",
+                        )
+                      }
+                      className="rounded-md border border-line px-1.5 py-1.5 bg-card  text-xs text-stone-400"
+                    >
+                      <option value="EDITOR">Editor</option>
+                      <option value="VIEWER">Viewer</option>
+                    </select>
+                  ) : (
+                    <span className="text-sm text-stone-400">
+                      {m.role.toLowerCase()}
+                    </span>
+                  )}
 
-                {!isOwnerRow && (isSelf || canManage) && (
-                  <button
-                    onClick={() => handleRemove(m.userId)}
-                    className="shrink-0 rounded-md px-2 py-2 text-xs font-medium text-stone-500 bg-islight-2 hover:bg-card-hover hover:text-red-500"
+                  {!isOwnerRow && (isSelf || canManage) && (
+                    <button
+                      onClick={() => handleRemove(m.userId)}
+                      className="shrink-0 rounded-md px-2 py-2 text-xs font-medium text-stone-500 bg-islight-2 hover:bg-card-hover hover:text-red-500"
+                    >
+                      {isSelf ? "Leave" : "Remove"}
+                    </button>
+                  )}
+                </div>
+
+                {!isSelf && (
+                  <div
+                    className={`relative ${canManage && !isOwnerRow && !isSelf ? `block md:hidden` : `hidden`} `}
                   >
-                    {isSelf ? "Leave" : "Remove"}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenMenu((prev) =>
+                          prev === m.userId ? null : m.userId,
+                        )
+                      }
+                      className="flex items-center justify-center rounded-md h-7 w-7 text-stone-400 hover:bg-islight-2 cursor-pointer"
+                    >
+                      <EllipsisVertical size={18} color="#C8C1B7" />
+                    </button>
+
+                    {openMenu === m.userId && (
+                      <div className="absolute right-0 top-full z-50 mt-1 w-32 flex flex-col gap-1 rounded-lg border border-line bg-card p-1 shadow-lg">
+                        {/* Change Role */}
+                        {canManage && !isOwnerRow && (
+                          <select
+                            value={m.role}
+                            onChange={(e) => {
+                              handleRoleChange(
+                                m.userId,
+                                e.target.value as "EDITOR" | "VIEWER",
+                              );
+                              setOpenMenu(null);
+                            }}
+                            className="w-full rounded-md border border-line bg-card px-2 py-1.5 text-xs text-stone-400 outline-none"
+                          >
+                            <option value="EDITOR">Editor</option>
+                            <option value="VIEWER">Viewer</option>
+                          </select>
+                        )}
+
+                        {/* Remove */}
+                        {!isOwnerRow && canManage && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleRemove(m.userId);
+                              setOpenMenu(null);
+                            }}
+                            className="w-full rounded-md px-2 py-2 text-left text-xs bg-islight-2 text-stone-500 hover:bg-card-hover hover:text-red-500"
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );
