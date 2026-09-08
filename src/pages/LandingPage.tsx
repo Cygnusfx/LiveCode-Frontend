@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, MousePointer2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import landingImg from "../assets/images/landingImg.png";
+import logo from "../assets/images/logo.png";
 
 type RemoteCursor = {
   x: number;
@@ -124,9 +125,7 @@ export default function LandingPage() {
           to="/"
           className="flex items-center gap-2.5 text-lg font-semibold tracking-tight"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-black">
-            P
-          </div>
+          <img src={logo} alt="Logo" className="w-7 h-7" />
           PARALLEL
         </Link>
 
