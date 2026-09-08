@@ -52,8 +52,6 @@ export const apiClient = {
   delete: <T>(path: string) => request<T>(path, { method: "DELETE" }),
 };
 
-
-// add to apiClient.ts, alongside your existing methods
 export async function downloadFile(path: string, filename: string): Promise<void> {
   const {
     data: { session },

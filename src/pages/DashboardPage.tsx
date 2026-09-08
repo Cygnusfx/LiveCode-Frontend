@@ -14,13 +14,15 @@ import DocumentListHeader from "../components/DocumentListHeader";
 import Pagination from "../components/Pagination";
 import ConfirmDialog from "../components/ConfirmDialog";
 import createDoc from "../assets/images/createDoc.png";
+import { useCreateDocument } from "../hook/useCreateDocument";
 
 export default function DashboardPage(): React.JSX.Element {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { createDocument, creating } = useCreateDocument();
 
   const [documents, setDocuments] = useState<DocumentSummary[] | null>(null);
-  const [creating, setCreating] = useState(false);
+  // const [creating, setCreating] = useState(false);
   const [menuState, setMenuState] = useState<{
     doc: DocumentSummary;
     position: { top: number; left: number };
@@ -47,20 +49,20 @@ export default function DashboardPage(): React.JSX.Element {
     loadDocuments();
   }, []);
 
-  const handleCreate = async () => {
-    setCreating(true);
-    try {
-      const doc = await apiClient.post<DocumentSummary & { roomId: string }>(
-        "/api/documents",
-        {
-          title: "Untitled document",
-        },
-      );
-      navigate(`/editor/${doc.roomId}`);
-    } finally {
-      setCreating(false);
-    }
-  };
+  // const handleCreate = async () => {
+  //   setCreating(true);
+  //   try {
+  //     const doc = await apiClient.post<DocumentSummary & { roomId: string }>(
+  //       "/api/documents",
+  //       {
+  //         title: "Untitled document",
+  //       },
+  //     );
+  //     navigate(`/editor/${doc.roomId}`);
+  //   } finally {
+  //     setCreating(false);
+  //   }
+  // };
 
   const openMenu = (doc: DocumentSummary, e: React.MouseEvent) => {
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -134,13 +136,13 @@ export default function DashboardPage(): React.JSX.Element {
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
-    <DashboardLayout onCreateDocument={handleCreate}>
+    <DashboardLayout onCreateDocument={createDocument}>
       <h1 className="text-2xl font-semibold tracking-tight text-text sm:text-4xl">
         Hey {firstName}, welcome back!
       </h1>
 
       <button
-        onClick={handleCreate}
+        onClick={createDocument}
         disabled={creating}
         className="relative mt-6 flex w-full items-center overflow-hidden gap-3 rounded-xl bg-[#331522] px-5 py-8 text-left transition-colors hover:opacity-90 disabled:opacity-60 sm:w-auto sm:min-w-65"
       >
@@ -178,7 +180,7 @@ export default function DashboardPage(): React.JSX.Element {
       {documents === null && <DocumentListSkeleton />}
 
       {documents !== null && documents.length === 0 && (
-        <EmptyDocuments onCreate={handleCreate} />
+        <EmptyDocuments onCreate={createDocument} />
       )}
 
       {documents !== null && documents.length > 0 && filtered.length > 0 && (

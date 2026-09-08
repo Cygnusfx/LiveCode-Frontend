@@ -10,9 +10,11 @@ import DocumentMenu from "../components/DocumentMenu";
 import ConfirmDialog from "../components/ConfirmDialog";
 import InviteDialog from "../components/InviteDialog";
 import type { DocumentSummary } from "../types";
+import { useCreateDocument } from "../hook/useCreateDocument";
 
 export default function SharedPage(): React.JSX.Element {
   const navigate = useNavigate();
+  const { createDocument } = useCreateDocument();
   const [documents, setDocuments] = useState<DocumentSummary[] | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [renamingId, setRenamingId] = useState<string | null>(null);
@@ -102,7 +104,7 @@ export default function SharedPage(): React.JSX.Element {
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
-    <DashboardLayout onCreateDocument={() => navigate("/")}>
+    <DashboardLayout onCreateDocument={createDocument}>
       <h1 className="text-2xl font-semibold tracking-tight text-text">
         Shared with me
       </h1>
